@@ -1,3 +1,5 @@
+'use client'
+
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -6,6 +8,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar'
+import { useAuth, useClerk } from '@clerk/nextjs'
 import { HistoryIcon, ListVideoIcon, ThumbsUpIcon } from 'lucide-react'
 import Link from 'next/link'
 
@@ -33,6 +36,11 @@ const items = [
 //tutor keeps this for not logged in users, cuz it appears empty without this section
 
 export function AuthSection() {
+  const clerk = useClerk() //tutor
+  const { isLoaded, isSignedIn } = useAuth()
+
+  if (!isLoaded) return <h1>Loading...</h1>
+
   return (
     // {/* {isSignedIn && ( */}
     <SidebarGroup>
@@ -44,7 +52,12 @@ export function AuthSection() {
               <SidebarMenuButton
                 tooltip={item.title}
                 isActive={false}
-                onClick={() => {}}
+                onClick={(e) => {
+                  if (!isSignedIn && item.auth) {
+                    e.preventDefault()
+                    return clerk.openSignIn()
+                  }
+                }}
                 render={
                   <Link href={item.url} className="flex items-center gap-4">
                     <item.icon size={16} />

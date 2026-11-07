@@ -7,6 +7,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar'
+import { useAuth, useClerk } from '@clerk/nextjs'
 import { FlameIcon, HomeIcon, PlaySquareIcon } from 'lucide-react'
 import Link from 'next/link'
 
@@ -17,6 +18,11 @@ const items = [
 ]
 
 export function MainSection() {
+  const clerk = useClerk()
+  const { isLoaded, isSignedIn } = useAuth()
+
+  if (!isLoaded) return <h1>Loading...</h1>
+
   return (
     <SidebarGroup>
       <SidebarGroupContent>
@@ -26,7 +32,12 @@ export function MainSection() {
               <SidebarMenuButton
                 tooltip={item.title}
                 isActive={false}
-                onClick={() => {}}
+                onClick={(e) => {
+                  if (!isSignedIn && item.auth) {
+                    e.preventDefault()
+                    return clerk.openSignIn()
+                  }
+                }}
                 render={
                   <Link href={item.url} className="flex items-center gap-4">
                     <item.icon size={16} />
