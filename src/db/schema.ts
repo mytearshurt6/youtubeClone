@@ -1,6 +1,6 @@
-import { integer, pgTable, text, timestamp, uniqueIndex, uuid, varchar } from 'drizzle-orm/pg-core'
+import { pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
 
-export const usersTable = pgTable(
+export const users = pgTable(
   'users',
   {
     id: uuid('id').primaryKey().defaultRandom(),
@@ -10,8 +10,19 @@ export const usersTable = pgTable(
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at').defaultNow().notNull(),
 
-    age: integer().notNull(),
-    email: varchar({ length: 255 }).notNull().unique(),
+    // age: integer().notNull(),
+    // email: varchar({ length: 255 }).notNull().unique(),
   },
   (t) => [uniqueIndex('clerk_id_idx').on(t.clerkId)],
+)
+
+export const categories = pgTable(
+  'categories',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    name: text('name').notNull().unique(),
+    createdAt: timestamp('created_at').defaultNow().notNull(),
+    updatedAt: timestamp('updated_at').defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex('name_idx').on(t.name)],
 )
