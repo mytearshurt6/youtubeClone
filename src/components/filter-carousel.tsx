@@ -65,7 +65,7 @@ export function FilterCarousel<T extends FilterItem>({
             All
           </Badge>
         </CarouselItem>
-        {items.map((item, index) => (
+        {items.map((item) => (
           <CarouselItem key={item.id} className="basis-auto" onClick={() => onSelect(item.name)}>
             <Badge
               variant={item.name === initialActiveId ? 'default' : 'secondary'}

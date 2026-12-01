@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
     },
   },
   allowedDevOrigins: ['purse-conjuror-cold.ngrok-free.dev'],
+  images: {
+    remotePatterns: [new URL('https://img.clerk.com')],
+  },
 }
 
 export default nextConfig

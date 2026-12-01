@@ -1,3 +1,6 @@
+'use client'
+
+import CustomUserButton from '@/components/custom-user-button'
 import { Button } from '@/components/ui/button'
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { UserCircleIcon } from 'lucide-react'
@@ -24,7 +27,7 @@ export function AuthButtons() {
         </SignUpButton>
       </Show>
       <Show when="signed-in">
-        <UserButton />
+        <CustomUserButton />
       </Show>
     </Suspense>
   )

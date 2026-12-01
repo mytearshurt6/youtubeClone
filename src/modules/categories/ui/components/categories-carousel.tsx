@@ -24,8 +24,8 @@ export function CategoriesCarousel({ categoryId }: Props) {
 
 function CategoriesCarouselIncomplete({ categoryId }: Props) {
   const trpc = useTRPC()
-  const greetingQuery = useSuspenseQuery(trpc.categories.getCategories.queryOptions())
-  const categories = greetingQuery.data
+  const categoriesQuery = useSuspenseQuery(trpc.categories.getCategories.queryOptions())
+  const categories = categoriesQuery.data
 
   const searchParams = useSearchParams()
   const pathname = usePathname()
