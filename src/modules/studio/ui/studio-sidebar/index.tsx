@@ -29,7 +29,7 @@ export function StudioSidebar() {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   tooltip="Content"
-                  isActive={pathname === '/studio'}
+                  isActive={pathname === '/studio' || pathname.startsWith('/studio/')}
                   onClick={() => {}}
                   render={
                     <Link href="/studio" className="flex items-center gap-4">

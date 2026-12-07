@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -12,16 +14,39 @@ import {
 import { Field, FieldGroup } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { PlusIcon } from 'lucide-react'
+import { toast } from '@/components/ui/toast'
+import { useTRPC } from '@/trpc/client'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Loader2Icon, PlusIcon } from 'lucide-react'
 
 export function StudioUploadModal() {
+  const trpc = useTRPC()
+  const queryClient = useQueryClient()
+  const createVideo = useMutation(
+    trpc.videos.createVideo.mutationOptions({
+      onSuccess: () => {
+        queryClient.invalidateQueries(trpc.studio.getVideosByUser.pathFilter())
+        toast.add({
+          title: 'Event created',
+        })
+      },
+      onError: (error) => {
+        toast.add({ type: 'error', title: error.message })
+      },
+    }),
+  )
+
   return (
     <Dialog>
       <form>
         <DialogTrigger
           render={
-            <Button variant="secondary" className="px-4 py-3 gap-3">
-              <PlusIcon />
+            <Button
+              variant="secondary"
+              className="px-4 py-3 gap-3"
+              onClick={() => createVideo.mutate()}
+              disabled={createVideo.isPending}>
+              {createVideo.isPending ? <Loader2Icon className="animate-spin" /> : <PlusIcon />}
               Create
             </Button>
           }
